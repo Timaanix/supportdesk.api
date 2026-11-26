@@ -7,8 +7,8 @@ Backend для обработки обращений в техническую �
 **Стек:** Python 3, Django, Django REST Framework, PostgreSQL, Simple JWT, django-filter, drf-spectacular (Swagger).
 
 **Ссылки (после деплоя заменить на свои):**
-- API: `https://<твой-сервис>.onrender.com/api/`
-- Swagger: `https://<твой-сервис>.onrender.com/api/docs/`
+- API: https://supportdesk-api-n86e.onrender.com/api/
+- Swagger: https://supportdesk-api-n86e.onrender.com/api/docs/
 
 ## Что умеет
 
