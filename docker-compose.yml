@@ -1,0 +1,35 @@
+# Локальный запуск вместе с PostgreSQL: docker compose up --build
+# Пароль от базы задан ниже (supportdesk), помнить и вводить его нигде не нужно.
+# Для локальной разработки этого достаточно; на сервере используются свои значения.
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: supportdesk
+      POSTGRES_USER: supportdesk
+      POSTGRES_PASSWORD: supportdesk
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U supportdesk -d supportdesk"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build: .
+    command: sh -c "python manage.py migrate --noinput && python manage.py collectstatic --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:8000"
+    environment:
+      SECRET_KEY: docker-dev-secret-key
+      DEBUG: "1"
+      ALLOWED_HOSTS: localhost,127.0.0.1
+      DATABASE_URL: postgres://supportdesk:supportdesk@db:5432/supportdesk
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
